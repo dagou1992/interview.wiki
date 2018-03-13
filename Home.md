@@ -5,6 +5,14 @@
 大多数情况下，__proto__可以理解为构造器的原型，
 __proto__ === constructor.prototype
 
+for in 语句 会枚举一个对象的所有属性名，需要检测object.hasOwnProperty来确定这个属性是该对象的成员，还是来自于原型链
+
+for (let i in obj) {
+   if(obj.hasOwnProperty(i)) {
+       ...
+   }
+}
+
 offsetWidth/offsetHeight返回值包含content + padding + border，效果与e.getBoundingClientRect()相同
 clientWidth/clientHeight返回值只包含content + padding，如果有滚动条，也不包含滚动条
 scrollWidth/scrollHeight返回值包含content + padding + 溢出内容的尺寸
