@@ -20,6 +20,18 @@ for (let i in obj) {
 箭头函数中没有this，如果在箭头函数中使用this，那this指向最外层，
 除此之外，箭头函数中无法访问arguments对象
 
+用原生js封装一个添加监听事件的兼容写法
+
+function addEvent(obj,event,fn){
+ //现代：addEventLister 不用加on
+ //ie：touchEvent 需要加on
+ if (window.addEventListener){
+ obj.addEventListener(event,fn);
+ }else{
+ obj.attachEvent("on"+event, fn);
+ }
+}
+
 
 offsetWidth/offsetHeight返回值包含content + padding + border，效果与e.getBoundingClientRect()相同
 clientWidth/clientHeight返回值只包含content + padding，如果有滚动条，也不包含滚动条
